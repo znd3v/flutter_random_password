@@ -8,14 +8,42 @@ A lightweight, dependency-free Dart package for generating random passwords made
 - Zero external dependencies (uses only `dart:math`).
 - Simple, single-method API.
 
+## Platform support
+
+This package is written in **pure Dart** — it has no Flutter SDK dependency
+and no platform channels, native code, or `dart:io`/`dart:html` usage. As a
+result it works identically on every platform supported by Dart and Flutter:
+
+| Platform                 | Supported |
+| ------------------------ | --------- |
+| Android                  | ✅        |
+| iOS                      | ✅        |
+| Web                      | ✅        |
+| Windows                  | ✅        |
+| macOS                    | ✅        |
+| Linux                    | ✅        |
+| Server / CLI (pure Dart) | ✅        |
+
+Because it only depends on `dart:math`, it can also be used in plain Dart
+projects (backend, CLI tools, scripts) that don't depend on Flutter at all.
+
 ## Getting started
+
+Requires Dart SDK `^3.11.5` (or a Flutter SDK that bundles it).
 
 Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_random_password:
-    path: ../flutter_random_password # or the pub.dev version once published
+  flutter_random_password: ^1.0.1
+```
+
+Then run:
+
+```sh
+dart pub get
+# or, in a Flutter project:
+flutter pub get
 ```
 
 Then import it:
@@ -69,15 +97,16 @@ abstract class FlutterRandomPasswordBase {
 `generate(...)` returns a random password exactly `total` characters long,
 built from the enabled character sets:
 
-| Parameter          | Default | Character set        |
-|---------------------|---------|-----------------------|
-| `total`             | —       | Password length (required) |
-| `hasAlphabet`       | `true`  | Lowercase `a-z`        |
-| `hasAlphabetUpper`  | `true`  | Uppercase `A-Z`         |
-| `hasNumeric`        | `true`  | Digits `0-9`            |
-| `hasSymbol`         | `true`  | Symbols `!@#$%^&*()_+-={}|[]\:";'>?<,./`~` |
+| Parameter          | Default | Character set                                       |
+| ------------------ | ------- | ----------------------------------------------------- |
+| `total`            | —       | Password length (required)                             |
+| `hasAlphabet`      | `true`  | Lowercase `a-z`                                         |
+| `hasAlphabetUpper` | `true`  | Uppercase `A-Z`                                         |
+| `hasNumeric`       | `true`  | Digits `0-9`                                            |
+| `hasSymbol`        | `true`  | Symbols `` !@#$%^&*()_+-={}\|[]\:";'>?<,./`~ ``          |
 
 Throws an `ArgumentError` if:
+
 - `total` is `0` or negative, or
 - every `has*` flag is `false` (no character set left to draw from).
 
@@ -88,4 +117,12 @@ Throws an `ArgumentError` if:
 - Character composition per generated character is random and independent,
   so a password is not guaranteed to contain at least one character from
   every set (e.g. a short password could end up all digits by chance).
+- Uses `dart:math`'s default (non-seeded) `Random`, which is **not**
+  cryptographically secure. Do not use this package to generate secrets
+  such as encryption keys, tokens, or anything requiring
+  cryptographic-strength randomness.
 - Contributions and issues are welcome via the project repository.
+
+## License
+
+Licensed under the [MIT License](LICENSE) © 2026 znd3v ([zendevv.com](https://zendevv.com)).

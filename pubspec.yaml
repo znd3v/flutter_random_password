@@ -1,7 +1,7 @@
 name: flutter_random_password
 description: A lightweight Dart package for generating random passwords combining lowercase, uppercase, numbers, and symbols.
-version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+version: 1.0.1
+repository: https://github.com/znd3v/flutter_random_password
 
 environment:
   sdk: ^3.11.5
