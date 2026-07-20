@@ -1,4 +1,4 @@
-## Unreleased
+## 1.1.0
 
 - Add `RandomPass.generatePin()` for generating a random numeric PIN of any
   custom length (minimum 1, no upper bound).
