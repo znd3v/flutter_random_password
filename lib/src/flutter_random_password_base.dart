@@ -13,6 +13,11 @@ abstract class FlutterRandomPasswordBase {
     bool hasAlphabetUpper,
     bool hasSymbol,
   });
+
+  /// Generates a random numeric PIN of length [total].
+  ///
+  /// [total] must be at least `1`; there is no upper bound.
+  String generatePin({required int total});
 }
 
 /// Generates a random password by uniformly picking characters from
@@ -77,5 +82,26 @@ class RandomPass extends FlutterRandomPasswordBase {
       char.add(getChar[getInt]);
     }
     return char.join();
+  }
+
+  /// Returns a random numeric PIN [total] digits long.
+  ///
+  /// - [total]: PIN length. Must be at least `1`; there is no upper bound,
+  ///   so any custom length can be requested.
+  ///
+  /// Throws an [ArgumentError] if [total] is less than `1`.
+  @override
+  String generatePin({required int total}) {
+    if (total < 1) {
+      throw ArgumentError("Total generate pin to lower than 1 : $total");
+    }
+
+    final rand = Random();
+    final digit = [];
+
+    while (digit.length < total) {
+      digit.add(_number[rand.nextInt(_number.length)]);
+    }
+    return digit.join();
   }
 }

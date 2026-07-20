@@ -134,4 +134,42 @@ void main() {
       });
     });
   });
+
+  group('RandomPass.generatePin', () {
+    late RandomPass pass;
+
+    setUp(() {
+      pass = RandomPass();
+    });
+
+    test('returns a PIN of the requested length', () {
+      for (final total in [1, 4, 6, 12, 100]) {
+        expect(pass.generatePin(total: total), hasLength(total));
+      }
+    });
+
+    test('returns a single digit when total is 1', () {
+      expect(pass.generatePin(total: 1), hasLength(1));
+    });
+
+    test('throws ArgumentError when total is 0', () {
+      expect(() => pass.generatePin(total: 0), throwsArgumentError);
+    });
+
+    test('throws ArgumentError when total is negative', () {
+      expect(() => pass.generatePin(total: -1), throwsArgumentError);
+      expect(() => pass.generatePin(total: -100), throwsArgumentError);
+    });
+
+    test('only contains digits', () {
+      final result = pass.generatePin(total: 200);
+      expect(result.split('').every((c) => _numeric.contains(c)), isTrue);
+    });
+
+    test('generates different PINs across calls', () {
+      final first = pass.generatePin(total: 20);
+      final second = pass.generatePin(total: 20);
+      expect(first, isNot(equals(second)));
+    });
+  });
 }

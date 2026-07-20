@@ -1,3 +1,8 @@
+## Unreleased
+
+- Add `RandomPass.generatePin()` for generating a random numeric PIN of any
+  custom length (minimum 1, no upper bound).
+
 ## 1.0.1
 
 - Add `repository` field to `pubspec.yaml`.

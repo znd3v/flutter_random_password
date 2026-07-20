@@ -5,6 +5,7 @@ A lightweight, dependency-free Dart package for generating random passwords made
 - Generates a random password of any requested length.
 - Mixes up to four character sets — lowercase, uppercase, numbers, symbols — chosen randomly per character.
 - Each character set can be individually enabled or disabled.
+- Generates a random numeric PIN of any custom length (minimum 1, no upper bound).
 - Zero external dependencies (uses only `dart:math`).
 - Simple, single-method API.
 
@@ -75,6 +76,16 @@ void main() {
 }
 ```
 
+Or generate a numeric-only PIN of any custom length (minimum 1, no upper bound):
+
+```dart
+final pin = pass.generatePin(total: 4);
+print(pin); // e.g. "8421"
+
+final longPin = pass.generatePin(total: 20);
+print(longPin); // e.g. "48291037561928374615"
+```
+
 See `example/flutter_random_password_example.dart` for a runnable example that
 generates 100 passwords of varying length (6–17 characters).
 
@@ -91,6 +102,8 @@ abstract class FlutterRandomPasswordBase {
     bool hasAlphabetUpper,
     bool hasSymbol,
   });
+
+  String generatePin({required int total});
 }
 ```
 
@@ -109,6 +122,15 @@ Throws an `ArgumentError` if:
 
 - `total` is `0` or negative, or
 - every `has*` flag is `false` (no character set left to draw from).
+
+`generatePin(...)` returns a random numeric PIN exactly `total` digits long,
+drawn from `0-9`.
+
+| Parameter | Default | Character set  |
+| --------- | ------- | --------------- |
+| `total`   | —       | PIN length (required); minimum `1`, no upper bound |
+
+Throws an `ArgumentError` if `total` is less than `1`.
 
 ## Additional information
 
